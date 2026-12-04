@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMSC131 Grade Calculator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #222;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 6px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            color: #666;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        td input {
+            max-width: 120px;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #c8102e;
+        }
+
+        .results {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .result {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .result span {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .result h2 {
+            font-size: 32px;
+            margin: 10px 0 0;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            background: #c8102e;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #a00d25;
+        }
+
+        .muted {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        #prediction {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 500px) {
+            .card {
+                padding: 15px;
+            }
+
+            .result {
+                padding: 12px;
+            }
+
+            .result h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>CMSC216 Grade Calculator</h1>
+
+    <p class="subtitle">
+        University of Maryland · Grade Estimator
+    </p>
+
+    <p class="muted">
+        Enter your grades as percentages from 0 to 100.
+        Leave assignments that have not been graded blank.
+    </p>
+
+    <!-- Projects -->
+    <div class="card">
+        <h2>Projects (27%)</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Project</th>
+                    <th>Grade (%)</th>
+                    <th>Weight</th>
+                    <th>Weighted Score</th>
+                </tr>
+            </thead>
+
+            <tbody id="projectRows"></tbody>
+        </table>
+
+        <p>
+            Project Average:
+            <strong id="projectAverage">--</strong>
+        </p>
+    </div>
+
+    <!-- Quizzes -->
+    <div class="card">
+        <h2>Quizzes (20%)</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Quiz</th>
+                    <th>Grade (%)</th>
+                    <th>Weight</th>
+                    <th>Weighted Score</th>
+                </tr>
+            </thead>
+
+            <tbody id="quizRows"></tbody>
+        </table>
+
+        <p>
+            Quiz Average:
+            <strong id="quizAverage">--</strong>
+        </p>
+    </div>
+
+    <!-- Exams -->
+    <div class="card">
+        <h2>Exams (53%)</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Exam</th>
+                    <th>Grade (%)</th>
+                    <th>Weight</th>
+                    <th>Weighted Score</th>
+                </tr>
+            </thead>
+
+            <tbody id="examRows"></tbody>
+        </table>
+    </div>
+
+    <!-- Results -->
+    <div class="card">
+        <h2>Your Results</h2>
+
+        <div class="results">
+
+            <div class="result">
+                <span>Current Grade</span>
+                <h2 id="currentGrade">--</h2>
+            </div>
+
+            <div class="result">
+                <span>Letter Grade</span>
+                <h2 id="letterGrade">--</h2>
+            </div>
+
+            <div class="result">
+                <span>Weighted Points Earned</span>
+                <h2 id="weightedGrade">0%</h2>
+            </div>
+
+            <div class="result">
+                <span>Course Weight Graded</span>
+                <h2 id="completedWeight">0%</h2>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Final Exam Predictor -->
+    <div class="card">
+        <h2>Final Exam Predictor</h2>
+
+        <p>What letter grade are you aiming for?</p>
+
+        <select id="target">
+            <option value="97">A+ (97%)</option>
+            <option value="93" selected>A (93%)</option>
+            <option value="90">A- (90%)</option>
+            <option value="87">B+ (87%)</option>
+            <option value="83">B (83%)</option>
+            <option value="80">B- (80%)</option>
+            <option value="77">C+ (77%)</option>
+            <option value="73">C (73%)</option>
+            <option value="70">C- (70%)</option>
+            <option value="67">D+ (67%)</option>
+            <option value="63">D (63%)</option>
+            <option value="60">D- (60%)</option>
+        </select>
+
+        <p id="prediction">--</p>
+
+        <p class="muted">
+            Enter all grades except the final exam to calculate
+            the final exam score required for your desired grade.
+        </p>
+    </div>
+
+    <button onclick="resetGrades()">Reset All Grades</button>
+
+    <p class="muted">
+        Your grades are automatically saved in your browser.
+    </p>
+
+    <footer>
+        Unofficial CMSC216 Grade Calculator
+    </footer>
+
+</div>
+
+<script>
+    const assignments = [];
+
+    // Nine projects worth 3% each.
+    for (let i = 1; i <= 9; i++) {
+        assignments.push({
+            id: "project" + i,
+            name: "Project " + i,
+            weight: 3,
+            category: "project"
+        });
+    }
+
+    // Five quizzes worth 4% each.
+    for (let i = 1; i <= 5; i++) {
+        assignments.push({
+            id: "quiz" + i,
+            name: "Quiz " + i,
+            weight: 4,
+            category: "quiz"
+        });
+    }
+
+    // Three midterm exams and one final exam.
+    assignments.push(
+        {
+            id: "exam1",
+            name: "Exam 1",
+            weight: 10,
+            category: "exam"
+        },
+        {
+            id: "exam2",
+            name: "Exam 2",
+            weight: 11,
+            category: "exam"
+        },
+        {
+            id: "exam3",
+            name: "Exam 3",
+            weight: 12,
+            category: "exam"
+        },
+        {
+            id: "final",
+            name: "Final Exam",
+            weight: 20,
+            category: "exam"
+        }
+    );
+
+    // Generate the input rows.
+    assignments.forEach(assignment => {
+        const table = document.getElementById(
+            assignment.category + "Rows"
+        );
+
+        table.innerHTML += `
+            <tr>
+                <td>${assignment.name}</td>
+
+                <td>
+                    <input
+                        type="number"
+                        id="${assignment.id}"
+                        min="0"
+                        max="100"
+                        step="0.01"
+                        placeholder="--"
+                        aria-label="${assignment.name} grade">
+                </td>
+
+                <td>${assignment.weight}%</td>
+
+                <td id="${assignment.id}Weighted">--</td>
+            </tr>
+        `;
+    });
+
+    // Convert a numerical grade to a letter grade.
+    function getLetterGrade(grade) {
+        if (grade >= 97) return "A+";
+        if (grade >= 93) return "A";
+        if (grade >= 90) return "A-";
+        if (grade >= 87) return "B+";
+        if (grade >= 83) return "B";
+        if (grade >= 80) return "B-";
+        if (grade >= 77) return "C+";
+        if (grade >= 73) return "C";
+        if (grade >= 70) return "C-";
+        if (grade >= 67) return "D+";
+        if (grade >= 63) return "D";
+        if (grade >= 60) return "D-";
+
+        return "F";
+    }
+
+    function calculateGrades() {
+        let weightedTotal = 0;
+        let completedWeight = 0;
+
+        let projectTotal = 0;
+        let projectCount = 0;
+
+        let quizTotal = 0;
+        let quizCount = 0;
+
+        let nonFinalTotal = 0;
+        let nonFinalComplete = true;
+        let invalidGrade = false;
+
+        assignments.forEach(assignment => {
+            const input = document.getElementById(
+                assignment.id
+            );
+
+            const output = document.getElementById(
+                assignment.id + "Weighted"
+            );
+
+            // Ignore assignments that have not been graded.
+            if (input.value === "") {
+                output.textContent = "--";
+
+                if (assignment.id !== "final") {
+                    nonFinalComplete = false;
+                }
+
+                return;
+            }
+
+            const grade = Number(input.value);
+
+            // Reject invalid grades.
+            if (!Number.isFinite(grade) ||
+                grade < 0 || grade > 100) {
+
+                output.textContent = "Invalid";
+                invalidGrade = true;
+                return;
+            }
+
+            // Calculate the assignment's contribution.
+            const weighted = grade * assignment.weight / 100;
+
+            weightedTotal += weighted;
+            completedWeight += assignment.weight;
+
+            output.textContent = weighted.toFixed(2) + "%";
+
+            // Calculate project and quiz averages.
+            if (assignment.category === "project") {
+                projectTotal += grade;
+                projectCount++;
+            }
+
+            if (assignment.category === "quiz") {
+                quizTotal += grade;
+                quizCount++;
+            }
+
+            // Exclude the final exam from the predictor.
+            if (assignment.id !== "final") {
+                nonFinalTotal += weighted;
+            }
+        });
+
+        // Display project average.
+        document.getElementById("projectAverage").textContent =
+            projectCount > 0
+                ? (projectTotal / projectCount).toFixed(2) + "%"
+                : "--";
+
+        // Display quiz average.
+        document.getElementById("quizAverage").textContent =
+            quizCount > 0
+                ? (quizTotal / quizCount).toFixed(2) + "%"
+                : "--";
+
+        // Calculate the grade using only graded assignments.
+        const currentGrade = completedWeight > 0
+            ? weightedTotal / completedWeight * 100
+            : null;
+
+        document.getElementById("currentGrade").textContent =
+            currentGrade !== null && !invalidGrade
+                ? currentGrade.toFixed(2) + "%"
+                : "--";
+
+        document.getElementById("letterGrade").textContent =
+            currentGrade !== null && !invalidGrade
+                ? getLetterGrade(currentGrade)
+                : "--";
+
+        document.getElementById("weightedGrade").textContent =
+            invalidGrade
+                ? "--"
+                : weightedTotal.toFixed(2) + "%";
+
+        document.getElementById("completedWeight").textContent =
+            completedWeight + "%";
+
+        // Calculate the required final exam score.
+        const target = Number(
+            document.getElementById("target").value
+        );
+
+        const prediction = document.getElementById("prediction");
+
+        if (invalidGrade) {
+            prediction.textContent =
+                "Please enter valid grades between 0 and 100.";
+        } else if (!nonFinalComplete) {
+            prediction.textContent =
+                "Enter all non-final grades first.";
+        } else {
+            const required = (target - nonFinalTotal) / 0.20;
+
+            if (required <= 0) {
+                prediction.textContent =
+                    "You have already secured your target grade!";
+            } else if (required > 100) {
+                prediction.textContent =
+                    "You need " + required.toFixed(2) +
+                    "%. This is not achievable with a 100% final.";
+            } else {
+                prediction.textContent =
+                    "You need " + required.toFixed(2) +
+                    "% on the final exam.";
+            }
+        }
+
+        saveGrades();
+    }
+
+    // Save entered grades in the browser.
+    function saveGrades() {
+        const data = {};
+
+        document.querySelectorAll("input, select")
+            .forEach(element => {
+                data[element.id] = element.value;
+            });
+
+        try {
+            localStorage.setItem(
+                "cmsc216GradeCalculator",
+                JSON.stringify(data)
+            );
+        } catch (error) {
+            console.warn("Unable to save grades.");
+        }
+    }
+
+    // Restore previously entered grades.
+    function loadGrades() {
+        try {
+            const saved = localStorage.getItem(
+                "cmsc216GradeCalculator"
+            );
+
+            if (!saved) return;
+
+            const data = JSON.parse(saved);
+
+            Object.keys(data).forEach(id => {
+                const element = document.getElementById(id);
+
+                if (element) {
+                    element.value = data[id];
+                }
+            });
+        } catch (error) {
+            console.warn("Unable to load saved grades.");
+        }
+    }
+
+    // Reset all entered grades.
+    function resetGrades() {
+        if (confirm("Reset all saved grades?")) {
+            document.querySelectorAll("input")
+                .forEach(input => {
+                    input.value = "";
+                });
+
+            document.getElementById("target").value = "93";
+
+            calculateGrades();
+        }
+    }
+
+    // Automatically recalculate when a grade changes.
+    document.querySelectorAll("input, select")
+        .forEach(element => {
+            element.addEventListener("input", calculateGrades);
+        });
+
+    loadGrades();
+    calculateGrades();
+</script>
+
+</body>
+</html>
