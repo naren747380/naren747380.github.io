@@ -1,1 +1,255 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CMSC216 Grade Calculator</title>
+
+    <style>
+        td {
+            padding: 3px;
+        }
+
+        input {
+            width: 55px;
+        }
+
+        .number {
+            font-family: monospace;
+            text-align: right;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>CMSC216 Grade Calculator</h1>
+
+    <table id="gradeTable">
+        <thead>
+            <tr>
+                <th>Assignment</th>
+                <th>Score</th>
+                <th>Possible</th>
+                <th>Percent</th>
+                <th>Weight</th>
+                <th>Weighted<br>Score</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>Project 1</td>
+                <td><input type="text" value="100"></td>
+                <td class="number">100.00</td>
+                <td class="number">1.00</td>
+                <td class="number">3.00</td>
+                <td class="number">3.00</td>
+            </tr>
+
+            <tr>
+                <td>Project 2</td>
+                <td><input type="text" value="100"></td>
+                <td class="number">100.00</td>
+                <td class="number">1.00</td>
+                <td class="number">3.00</td>
+                <td class="number">3.00</td>
+            </tr>
+
+            <tr>
+                <td>Project 3</td>
+                <td><input type="text" value="100"></td>
+                <td class="number">100.00</td>
+                <td class="number">1.00</td>
+                <td class="number">3.00</td>
+                <td class="number">3.00</td>
+            </tr>
+
+            <tr>
+                <td>Project 4</td>
+                <td><input type="text" value="100"></td>
+                <td class="number">100.00</td>
+                <td class="number">1.00</td>
+                <td class="number">3.00</td>
+                <td class="number">3.00</td>
+            </tr>
+
+            <tr>
+                <td>Project 5</td>
+                <td><input type="text" value="100"></td>
+                <td class="number">100.00</td>
+                <td class="number">1.00</td>
+                <td class="number">3.00</td>
+                <td class="number">3.00</td>
+            </tr>
+
+            <tr>
+                <td>Project 6</td>
+                <td><input type="text" value="100"></td>
+                <td class="number">100.00</td>
+                <td class="number">1.00</td>
+                <td class="number">3.00</td>
+                <td class="number">3.00</td>
+            </tr>
+
+            <tr>
+                <td>Project 7</td>
+                <td><input type="text" value="100"></td>
+                <td class="number">100.00</td>
+                <td class="number">1.00</td>
+                <td class="number">3.00</td>
+                <td class="number">3.00</td>
+            </tr>
+
+            <tr>
+                <td>Project 8</td>
+                <td><input type="text" value="100"></td>
+                <td class="number">100.00</td>
+                <td class="number">1.00</td>
+                <td class="number">3.00</td>
+                <td class="number">3.00</td>
+            </tr>
+
+            <tr>
+                <td>Project 9</td>
+                <td><input type="text" value="100"></td>
+                <td class="number">100.00</td>
+                <td class="number">1.00</td>
+                <td class="number">3.00</td>
+                <td class="number">3.00</td>
+            </tr>
+
+            <tr>
+                <td>Quiz 1</td>
+                <td><input type="text"></td>
+                <td class="number">100.00</td>
+                <td class="number">0.00</td>
+                <td class="number">4.00</td>
+                <td class="number">0.00</td>
+            </tr>
+
+            <tr>
+                <td>Quiz 2</td>
+                <td><input type="text"></td>
+                <td class="number">100.00</td>
+                <td class="number">0.00</td>
+                <td class="number">4.00</td>
+                <td class="number">0.00</td>
+            </tr>
+
+            <tr>
+                <td>Quiz 3</td>
+                <td><input type="text"></td>
+                <td class="number">100.00</td>
+                <td class="number">0.00</td>
+                <td class="number">4.00</td>
+                <td class="number">0.00</td>
+            </tr>
+
+            <tr>
+                <td>Quiz 4</td>
+                <td><input type="text"></td>
+                <td class="number">100.00</td>
+                <td class="number">0.00</td>
+                <td class="number">4.00</td>
+                <td class="number">0.00</td>
+            </tr>
+
+            <tr>
+                <td>Quiz 5</td>
+                <td><input type="text"></td>
+                <td class="number">100.00</td>
+                <td class="number">0.00</td>
+                <td class="number">4.00</td>
+                <td class="number">0.00</td>
+            </tr>
+
+            <tr>
+                <td>Exam 1</td>
+                <td><input type="text"></td>
+                <td class="number">100.00</td>
+                <td class="number">0.00</td>
+                <td class="number">10.00</td>
+                <td class="number">0.00</td>
+            </tr>
+
+            <tr>
+                <td>Exam 2</td>
+                <td><input type="text"></td>
+                <td class="number">100.00</td>
+                <td class="number">0.00</td>
+                <td class="number">11.00</td>
+                <td class="number">0.00</td>
+            </tr>
+
+            <tr>
+                <td>Exam 3</td>
+                <td><input type="text"></td>
+                <td class="number">100.00</td>
+                <td class="number">0.00</td>
+                <td class="number">12.00</td>
+                <td class="number">0.00</td>
+            </tr>
+
+            <tr>
+                <td>Final Exam</td>
+                <td><input type="text"></td>
+                <td class="number">100.00</td>
+                <td class="number">0.00</td>
+                <td class="number">20.00</td>
+                <td class="number">0.00</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <button onclick="calculateGrade()">
+        Calculate Weighted Total:
+    </button>
+
+    <input type="text" id="total" value="27.00" readonly>
+
+    <pre>
+|---------+-------+---------+-------+---------+-------+---------+-------|
+| Percent | Grade | Percent | Grade | Percent | Grade | Percent | Grade |
+|---------+-------+---------+-------+---------+-------+---------+-------|
+|   >= 97 | A+    |   87-89 | B+    |   77-79 | C+    |   67-69 | D+    |
+|   93-96 | A     |   83-86 | B     |   73-76 | C     |   63-66 | D     |
+|   90-92 | A-    |   80-82 | B-    |   70-72 | C-    |   60-62 | D-    |
+|         |       |         |       |         |       |     &lt;60 | F     |
+|---------+-------+---------+-------+---------+-------+---------+-------|
+    </pre>
+
+    <script>
+        function calculateGrade() {
+            const rows = document.querySelectorAll(
+                "#gradeTable tbody tr"
+            );
+
+            let total = 0;
+
+            for (const row of rows) {
+                const cells = row.cells;
+
+                const score =
+                    Number(cells[1].querySelector("input").value) || 0;
+
+                const possible = Number(cells[2].textContent);
+                const weight = Number(cells[4].textContent);
+
+                const percent = score / possible;
+                const weightedScore = percent * weight;
+
+                cells[3].textContent = percent.toFixed(2);
+                cells[5].textContent = weightedScore.toFixed(2);
+
+                total += weightedScore;
+            }
+
+            document.getElementById("total").value =
+                total.toFixed(2);
+        }
+    </script>
+
+</body>
+</html>
+
